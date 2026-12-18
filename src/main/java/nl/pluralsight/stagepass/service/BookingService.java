@@ -48,6 +48,16 @@ public class BookingService {
         // Gets the number of tickets the customer wants to purchase
         int ticketsRequested = booking.getNumberOfTickets();
 
+        // FEAT-01: Prevents customers from overbooking a concert
+        if (ticketsRequested > availableSeats) {
+
+            // Stops the booking and sends a custom error message
+            throw new InsufficientSeatsException(
+                    "Not enough seats. You requested " + ticketsRequested
+                            + " and we have " + availableSeats + " available."
+            );
+        }
+
         // Subtracts the purchased tickets from the available seats
         concert.setAvailableSeats(availableSeats - ticketsRequested);
 
