@@ -50,8 +50,17 @@ public class BookingService {
         // Subtracts the purchased tickets from the available seats
         concert.setAvailableSeats(availableSeats - ticketsRequested);
 
-        // Compute total price
-        booking.setTotalPrice(BigDecimal.ZERO);
+        // Gets the price of a single ticket
+        BigDecimal ticketPrice = concert.getTicketPrice();
+
+        // Converts the number of tickets from int to BigDecimal
+        BigDecimal quantity = BigDecimal.valueOf(ticketsRequested);
+
+        // Multiplies the ticket price by the quantity
+        BigDecimal totalPrice = ticketPrice.multiply(quantity);
+
+        // Updates the booking with the calculated total price
+        booking.setTotalPrice(totalPrice);
 
         // Set booking date and concert reference
         booking.setBookingDate(LocalDate.now());
