@@ -30,6 +30,16 @@ public class ConcertService {
         // Calls the repository to find concerts matching the artist ID
         return concertRepository.findByArtistId(artistId);
     }
+    // FEAT-03
+    // Retrieves all upcoming concerts
+    public List<Concert> getUpcomingConcerts() {
+
+        // Gets today's date and retrieves concerts
+        // scheduled after today in ascending order
+        return concertRepository.findByDateAfterOrderByDateAsc(
+                LocalDate.now()
+        );
+    }
 
     public Concert createConcert(Concert concert) {
         return concertRepository.save(concert);

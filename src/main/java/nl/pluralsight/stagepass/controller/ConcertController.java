@@ -44,6 +44,17 @@ public class ConcertController {
                 concertService.getConcertsByArtist(artistId)
         );
     }
+    // FEAT-03
+    // Handles GET requests for upcoming concerts
+    @GetMapping("/upcoming")
+    public ResponseEntity<List<Concert>> getUpcomingConcerts() {
+
+        // Calls the service to retrieve upcoming concerts
+        // and returns HTTP 200 OK with the results
+        return ResponseEntity.ok(
+                concertService.getUpcomingConcerts()
+        );
+    }
 
     @PostMapping
     public ResponseEntity<Concert> createConcert(@RequestBody Concert concert) {

@@ -10,6 +10,12 @@ import java.util.List;
 @Repository
 public interface ConcertRepository extends JpaRepository<Concert, Long> {
     // FEAT-02
-// Finds all concerts belonging to a specific artist
+    // Finds all concerts belonging to a specific artist
     List<Concert> findByArtistId(Long artistId);
+
+    // FEAT-03
+    // Finds concerts after the specified date
+    // and sorts them from earliest to latest
+    List<Concert> findByDateAfterOrderByDateAsc(LocalDate date);
 }
+
