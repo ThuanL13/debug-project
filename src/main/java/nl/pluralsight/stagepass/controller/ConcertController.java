@@ -33,6 +33,17 @@ public class ConcertController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+    // FEAT-02
+    // Handles GET requests searching for concerts by artist ID
+    @GetMapping("/artist/{artistId}")
+    public ResponseEntity<List<Concert>> getConcertsByArtist(
+            @PathVariable("artistId") Long artistId) {
+        // Calls the service and returns the matching concerts
+        // with HTTP status 200 OK
+        return ResponseEntity.ok(
+                concertService.getConcertsByArtist(artistId)
+        );
+    }
 
     @PostMapping
     public ResponseEntity<Concert> createConcert(@RequestBody Concert concert) {

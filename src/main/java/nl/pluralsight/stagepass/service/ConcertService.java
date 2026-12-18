@@ -24,6 +24,12 @@ public class ConcertService {
     public Optional<Concert> getConcertById(Long id) {
         return concertRepository.findById(id);
     }
+    // FEAT-02
+    // Retrieves all concerts associated with a specific artist
+    public List<Concert> getConcertsByArtist(Long artistId) {
+        // Calls the repository to find concerts matching the artist ID
+        return concertRepository.findByArtistId(artistId);
+    }
 
     public Concert createConcert(Concert concert) {
         return concertRepository.save(concert);

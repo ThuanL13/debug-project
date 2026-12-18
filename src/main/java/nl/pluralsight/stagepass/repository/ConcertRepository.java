@@ -9,4 +9,7 @@ import java.util.List;
 
 @Repository
 public interface ConcertRepository extends JpaRepository<Concert, Long> {
+    // FEAT-02
+// Finds all concerts belonging to a specific artist
+    List<Concert> findByArtistId(Long artistId);
 }
