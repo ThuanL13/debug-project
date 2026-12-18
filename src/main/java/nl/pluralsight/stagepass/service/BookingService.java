@@ -33,7 +33,8 @@ public class BookingService {
     }
 
     public List<Booking> getBookingsByConcert(Long concertId) {
-        return bookingRepository.findAll();
+        // Searches the database for bookings matching the concert ID
+        return bookingRepository.findByConcertId(concertId);
     }
 
     @Transactional
